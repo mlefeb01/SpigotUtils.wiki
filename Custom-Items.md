@@ -145,7 +145,7 @@ public class MyCustomItem extends AbstractCustomItem {
 
 Lastly, you must register the custom item. You can do this in one of two ways. You can either get the SpigotUtils instance and register the custom item, or you can directly register the custom item through the CustomItemRegistry...
 ```
-SpigotUtils.getInstance().registerCustomItem(AbstractCustomItem customItem)
+SpigotUtils.getInstance().registerCustomItem(new MyCustomItem())
 
-CustomItemRegistry.registerCustomItem(AbstractCustomItem customItem)
+CustomItemRegistry.registerCustomItem(new MyCustomItem())
 ```
