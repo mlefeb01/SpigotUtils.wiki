@@ -1,1 +1,1 @@
-Welcome to the SpigotUtils wiki!
+Placeholder
