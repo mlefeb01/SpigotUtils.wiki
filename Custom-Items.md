@@ -106,7 +106,7 @@ public void onHopperPickup(InventoryPickupItemEventWrapper wrapper) {}
 ## Example
 In this example, we will create a custom item that when right-clicked, will consume the item and give the player 500 exp.
 
-First, we must create a new class and extend AbstractCustomItem. Inside of the class, we must provide an identifier for this item to the super constructor, and then implement the getItem() method (make sure you apply the identifier tag to the item). After that, we can add any functionality we please through the different lifecycle hooks...
+First, we must create a new class and extend AbstractCustomItem. Inside of the class, we must provide an identifier for this item to the super constructor, and then create a method to get the custom item as an ItemStack (make sure you apply the identifier tag to the item). After that, we can add any functionality we please through the different lifecycle hooks...
 ```
 public class MyCustomItem extends AbstractCustomItem {
 
@@ -114,7 +114,6 @@ public class MyCustomItem extends AbstractCustomItem {
         super("example");
     }
 
-    @Override
     public ItemStack getItem() {
         final NBTItem nbtItem = new NBTItem(new ItemBuilder(Material.DIAMOND).name("A very special diamond").glow(true).build());
         applyIdentifierTag(nbtItem);
