@@ -49,9 +49,13 @@ public void onItemDamage(EntityDamageEventWrapper wrapper) {}
 public void onItemCraft(PrepareItemCraftEventWrapper wrapper) {}
 
 public void onItemRepair(AnvilEventWrapper wrapper) {}
+
+public void onEntityKill(EntityDeathEventWrapper wrapper) {}
+
+public void onEntityDamage(EntityDamageByEntityEventWrapper wrapper) {}
 ```
 
-## Default Settings
+## Lifecycle Events & Default Settings
 In addition to the numerous lifecycle hooks, AbstractCustomItems have the option to easily toggle certain item functionality: enchanting the item, using the item as fuel in a furnace, if the item can be burned, if the item can be used in an anvil, if the item can be used in a crafting recipe, and if the item can be collected by hoppers. 
 
 By default, custom items have enchanting, repairing, used as fuel, and used as recipe items disabled. You can toggle any of these settings by overriding the following methods...
@@ -81,7 +85,6 @@ public boolean isHopperCollectible() {
 }
 ```
 
-## Lifecycle Events & Default Settings
 Each default setting relies on a specific lifecycle hook, and choosing to override the default settings' respective lifecycle hook will override this default setting behavior regardless of value. You can always call super() in your implementation of the lifecycle hook but it is important to realize this relationship...
 ```
 public boolean isEnchantable() {}
