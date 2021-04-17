@@ -11,5 +11,5 @@
   * [Traditional Approach](https://github.com/mlefeb01/SpigotUtils/wiki/Custom-Items#traditional-approach)
   * [SpigotUtils Approach](https://github.com/mlefeb01/SpigotUtils/wiki/Custom-Items#spigotutils-approach)
   * [Lifecycle Events](https://github.com/mlefeb01/SpigotUtils/wiki/Custom-Items#lifecycle-events)
-  * [Lifecycle Events & Default Settings](https://github.com/mlefeb01/SpigotUtils/wiki/Custom-Items#lifecycle-events--default-settings)
+  * [Additional Settings](https://github.com/mlefeb01/SpigotUtils/wiki/Custom-Items#additional-settings)
   * [Example](https://github.com/mlefeb01/SpigotUtils/wiki/Custom-Items#example)
