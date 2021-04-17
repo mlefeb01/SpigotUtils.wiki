@@ -85,7 +85,7 @@ public boolean isHopperCollectible() {
 }
 ```
 
-Each default setting relies on a specific lifecycle hook, and choosing to override the default settings' respective lifecycle hook will override this default setting behavior regardless of value. You can always call super() in your implementation of the lifecycle hook but it is important to realize this relationship...
+Each setting relies on a specific lifecycle hook, and choosing to override the settings' respective lifecycle hook will override this setting's behavior regardless of value. You can always call super() in your implementation of the lifecycle hook but it is important to realize this relationship...
 ```
 public boolean isEnchantable() {}
 public void onItemEnchant(EnchantItemEventWrapper wrapper) {}
