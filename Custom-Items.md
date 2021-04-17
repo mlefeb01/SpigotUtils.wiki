@@ -106,48 +106,90 @@ public boolean isHopperCollectible() {}
 public void onHopperPickup(InventoryPickupItemEventWrapper wrapper) {}
 ```
 
-## Example
-In this example, we will create a custom item that when right-clicked, will consume the item and give the player 500 exp.
+## Types
+![Custom Item Hierarchy](https://i.imgur.com/5QdQmYw.png)\
+In addition to the base AbstractCustomItem class, there are currently 4 different subclasses that serve unique purposes.
+- CooldownItem (Items that have a single cooldown, applied within the item implementation)
+- ConsumableItem (Items that when "used" are consumed)
+- ThrowableItem (Items that when "used" launch a projectile, also provides a callback for when that projectile hits)
+- UpgradableItem (Items that can be upgraded and have associated data that is meant to persist)
 
-First, we must create a new class and extend AbstractCustomItem. Inside of the class, we must provide an identifier for this item to the super constructor, and then create a method to get the custom item as an ItemStack (make sure you apply the identifier tag to the item). After that, we can add any functionality we please through the different lifecycle hooks...
+## Examples
+A custom item that when consumed (right clicked) will give the player 500 EXP
 ```
-public class MyCustomItem extends AbstractCustomItem {
+public class ConsumableExample extends AbstractConsumableItem {
 
-    public MyCustomItem() {
-        super("example");
+    public ConsumableExample() {
+        super("exp");
     }
 
     public ItemStack getItem() {
-        final NBTItem nbtItem = new NBTItem(new ItemBuilder(Material.DIAMOND).name("A very special diamond").glow(true).build());
+        final NBTItem nbtItem = new NBTItem(new ItemBuilder(Material.CHEST).name(TextUtils.color("&d&lEXP Chest")).lore(TextUtils.color("&fRight click for 500 EXP")).build());
         applyIdentifierTag(nbtItem);
         return nbtItem.getItem();
     }
 
     @Override
-    public void onPlayerInteract(PlayerInteractEventWrapper wrapper) {
-        final PlayerInteractEvent event = wrapper.getEvent();
+    public void onItemConsume(Player player) {
+        player.giveExp( 500);
+    }
 
-        final Action action = event.getAction();
-        if (action != Action.RIGHT_CLICK_BLOCK && action != Action.RIGHT_CLICK_AIR) {
-            return;
-        }
+    @Override
+    public int getCooldownInSeconds() {
+        // cooldown < 0 means disabled
+        return 0;
+    }
 
-        final Player player = event.getPlayer();
-        player.setExp(player.getExp() + 500);
-        player.playSound(player.getLocation(), Sound.EXPLODE, 1f, 5f);
-
-        final ItemStack item = player.getItemInHand();
-        if (item.getAmount() == 1) {
-            player.setItemInHand(null);
-        } else {
-            item.setAmount(item.getAmount() - 1);
-        }
+    @Override
+    public String getCooldownMessage() {
+        // cooldown disabled, unnecessary
+        return null;
     }
 
 }
 ```
 
-Lastly, you must register the custom item
+A custom item that when right clicked will launch a projectile that if it hits an entity will cause the player/hit-entity to swap locations
 ```
-CustomItemRegistry.registerCustomItem(new MyCustomItem())
+public class ThrowableExample extends AbstractThrowableItem {
+
+    public ThrowableExample() {
+        super("switcher", Snowball.class);
+    }
+
+    public ItemStack getItem() {
+        final NBTItem nbtItem = new NBTItem(new ItemBuilder(Material.SNOW_BALL)
+                .name(TextUtils.color("&e&lSwitcher"))
+                .lore(TextUtils.color("&fThrow at an entity to switch locations"))
+                .glow(true)
+                .build()
+        );
+        applyIdentifierTag(nbtItem);
+        return nbtItem.getItem();
+    }
+
+    @Override
+    public void onHit(Projectile projectile, Entity entity) {
+        if (entity == null) {
+            return;
+        }
+
+        final Player shooter = (Player) projectile.getShooter();
+        final Location playerLoc = shooter.getLocation();
+
+        shooter.teleport(entity.getLocation());
+        entity.teleport(playerLoc);
+    }
+
+    @Override
+    public int getCooldownInSeconds() {
+        return 5;
+    }
+
+    @Override
+    public String getCooldownMessage() {
+        return TextUtils.color("&cYou can't use another switcher for %remaining%");
+    }
+
+}
 ```
