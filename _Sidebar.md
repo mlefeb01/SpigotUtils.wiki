@@ -11,7 +11,7 @@
   * [Utils]()
 
 **Plugin**
-* [CustomItem API](https://github.com/mlefeb01/SpigotUtils/wiki/Custom-Items)
+* [CustomItem](https://github.com/mlefeb01/SpigotUtils/wiki/Custom-Items)
   * [Introduction](https://github.com/mlefeb01/SpigotUtils/wiki/Custom-Items#introduction)
   * [Traditional Approach](https://github.com/mlefeb01/SpigotUtils/wiki/Custom-Items#traditional-approach)
   * [SpigotUtils Approach](https://github.com/mlefeb01/SpigotUtils/wiki/Custom-Items#spigotutils-approach)
