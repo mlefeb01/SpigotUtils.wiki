@@ -3,7 +3,7 @@
 * [Home](https://github.com/mlefeb01/SpigotUtils/wiki)
 
 **API**
-  * [AbstractConfig]()
+  * [AbstractConfig](https://github.com/mlefeb01/SpigotUtils/wiki/AbstractConfig)
 
 **Plugin**
 * [CustomItem API](https://github.com/mlefeb01/SpigotUtils/wiki/Custom-Items)
