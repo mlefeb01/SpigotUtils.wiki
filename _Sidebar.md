@@ -4,6 +4,11 @@
 
 **API**
   * [AbstractConfig](https://github.com/mlefeb01/SpigotUtils/wiki/AbstractConfig)
+  * [Command]()
+  * [Collections]()
+  * [Objects]()
+  * [Tasks]()
+  * [Utils]()
 
 **Plugin**
 * [CustomItem API](https://github.com/mlefeb01/SpigotUtils/wiki/Custom-Items)
