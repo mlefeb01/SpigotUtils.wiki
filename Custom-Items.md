@@ -107,7 +107,7 @@ public void onHopperPickup(InventoryPickupItemEventWrapper wrapper) {}
 ```
 
 ## Types
-![Custom Item Hierarchy](https://i.imgur.com/5QdQmYw.png)
+![Custom Item Hierarchy](https://i.imgur.com/5QdQmYw.png)  
 The SpigotUtils CustomItem framework takes an opinionated approach to four different kinds of custom items...
 - CooldownItem (Items that have a single cooldown, applied within the item implementation)
 - ConsumableItem (Items that when "used" are consumed)
