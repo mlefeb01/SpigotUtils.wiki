@@ -1,12 +1,12 @@
-## Problem/Introduction
-Minecraft has a fixed number of assets (i.e. - blocks and items) so to create "custom items" we must apply metadata to existing items (e.g. - name, lore, nbt, etc.) and then create listeners to identify them. 
+## Introduction
+Minecraft has a fixed number of assets (i.e. - blocks and items) so to create "custom items" we must apply metadata to existing items (e.g. - name, lore, nbt, etc.) and then create listeners to identify them.
 
 ## Traditional Approach
 As mentioned in the introduction, the traditional approach is to create an entry point for each custom item. Usually, this is fine, but you will likely face performance issues if you have a large number of custom items
 ![Custom Items Traditional](https://i.imgur.com/qE9djGO.png)
 
 ## SpigotUtils Approach
-SpigotUtils CustomItem API improves on the traditional approach by providing a single entry point for custom items. This single entry point will yield relatively significant performance gains. All that you as a developer have to do, is extend the AbstractCustomItem class, add your desired functionality to the item, and then register the custom item. The AbstractCustomItem class contains a wide variety of item lifecycle events that will be listened for in this entry point in addition to default settings that can be toggled for enchanting, repairing, crafting, and more
+SpigotUtils CustomItem framework improves on the traditional approach by providing a single entry point and abstraction for custom items. This single entry point will yield relatively significant performance gains. All that you as a developer have to do, is extend the AbstractCustomItem class, add your desired functionality to the item, and then register the custom item. The AbstractCustomItem class contains a wide variety of item lifecycle events that will be listened for in this entry point in addition to default settings that can be toggled for enchanting, repairing, crafting, and more
 ![Custom Items SpigotUtils](https://i.imgur.com/PISEBKL.png)
 
 ## Lifecycle Events
@@ -107,11 +107,11 @@ public void onHopperPickup(InventoryPickupItemEventWrapper wrapper) {}
 ```
 
 ## Types
-![Custom Item Hierarchy](https://i.imgur.com/5QdQmYw.png)\
-In addition to the base AbstractCustomItem class, there are currently 4 different subclasses that serve unique purposes.
+![Custom Item Hierarchy](https://i.imgur.com/5QdQmYw.png)
+The SpigotUtils CustomItem framework takes an opinionated approach to four different kinds of custom items...
 - CooldownItem (Items that have a single cooldown, applied within the item implementation)
 - ConsumableItem (Items that when "used" are consumed)
-- ThrowableItem (Items that when "used" launch a projectile, also provides a callback for when that projectile hits)
+- ThrowableItem (Items that when "used" launch a projectile, also provides a callback for when that projectile hits a block/entity)
 - UpgradableItem (Items that can be upgraded and have associated data that is meant to persist)
 
 ## Examples
