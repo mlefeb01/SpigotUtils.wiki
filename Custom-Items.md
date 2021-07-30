@@ -1,5 +1,5 @@
-## Introduction
-Minecraft has a fixed number of assets (i.e. - blocks and items) so to create "custom items" (e.g. - vouchers, banknotes, genbuckets, etc.) we must apply metadata to existing items (e.g. - name, lore, nbt, etc.) and then create listeners to identify them. This creates scalability issues as each custom item will require an entry point
+## Problem/Introduction
+Minecraft has a fixed number of assets (i.e. - blocks and items) so to create "custom items" we must apply metadata to existing items (e.g. - name, lore, nbt, etc.) and then create listeners to identify them. 
 
 ## Traditional Approach
 As mentioned in the introduction, the traditional approach is to create an entry point for each custom item. Usually, this is fine, but you will likely face performance issues if you have a large number of custom items
